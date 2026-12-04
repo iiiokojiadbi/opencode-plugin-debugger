@@ -1,0 +1,64 @@
+{
+  "name": "opencode-plugin-debugger",
+  "version": "0.1.0",
+  "description": "Global plugin activation manager for OpenCode",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://github.com/iiiokojiadbi/opencode-plugin-debugger#readme",
+  "bugs": {
+    "url": "https://github.com/iiiokojiadbi/opencode-plugin-debugger/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iiiokojiadbi/opencode-plugin-debugger.git"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "plugin-manager",
+    "tui"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": "./src/server.ts",
+    "./tui": "./src/tui.tsx"
+  },
+  "bin": {
+    "opencode-debug": "./bin/opencode-debug.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test scripts/grouping.test.ts",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "fix": "biome check --write .",
+    "check": "bun run typecheck && bun run test && biome check .",
+    "smoke:server": "node scripts/smoke-server.js",
+    "smoke:tui": "node scripts/smoke-tui.js",
+    "release:npm": "bun scripts/release-npm.ts"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.4",
+    "@opentui/core": "0.9.12",
+    "@opentui/solid": "0.9.12",
+    "jsonc-parser": "^3.3.1",
+    "solid-js": "1.9.17"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/node": "^24.10.1",
+    "strip-ansi": "7.1.2",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
